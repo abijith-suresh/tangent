@@ -4,9 +4,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 
-assert.ok(process.env.RELEASE_PLEASE_PATH, "Set RELEASE_PLEASE_PATH to the temporary release-please 17.12.0 installation");
+assert.ok(process.env.RELEASE_PLEASE_PATH, "Set RELEASE_PLEASE_PATH to the temporary release-please 17.6.1 installation");
 const requireEngine = createRequire(path.join(process.env.RELEASE_PLEASE_PATH, "package.json"));
-assert.equal(requireEngine("./package.json").version, "17.12.0", "Use the engine version shipped in the pinned shared workflow");
+assert.equal(requireEngine("./package.json").version, "17.6.1", "Use the engine version shipped in the pinned shared workflow");
 const { buildVersioningStrategy } = requireEngine("./build/src/factories/versioning-strategy-factory.js");
 const { Version } = requireEngine("./build/src/version.js");
 const { parseConventionalCommits } = requireEngine("./build/src/commit.js");

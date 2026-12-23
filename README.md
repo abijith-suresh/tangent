@@ -77,7 +77,8 @@ matching the shared workflow:
 The release job fails if this secret is absent.
 There is no token fallback; release automation stays unavailable until you add
 the PAT. It does not approve or auto-merge PRs. After configuring the secret,
-run Release Please from the Actions tab on `main` to retry. See the
+enable the Release Please workflow in the Actions tab if it is disabled, then
+run it on `main` to retry. See the
 [official credentials guidance](https://github.com/googleapis/release-please-action#github-credentials).
 
 ## Verification
@@ -104,7 +105,7 @@ env -i HOME="$verify_dir" PATH="$PATH" \
   node --test tests/pi-sdk.test.mjs
 ```
 
-`tests/release-versioning.test.mjs` checks the real Release Please `17.12.0`
+`tests/release-versioning.test.mjs` checks the real Release Please `17.6.1`
 strategy shipped in the pinned shared action. Set `RELEASE_PLEASE_PATH` to a
 temporary installation of that package and run it with `node --test`. Test
 fixtures and external verification packages do not belong in tangent's
