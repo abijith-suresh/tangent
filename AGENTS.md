@@ -24,6 +24,8 @@ Status: dormant — feature-complete for the current scope. `0.0.1` is published
 | Product intent | § The Project (this file) |
 | Runtime behavior | code + tests |
 | Commands & deps | package.json |
+| Tool versions | mise.toml |
+| Pull request checks | .github/workflows/ci.yml + pr-title.yml |
 | How to work here | CONTRIBUTING.md |
 | Release contract | release-please-config.json + .github/workflows/release-please.yml |
 
