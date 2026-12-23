@@ -5,7 +5,9 @@ tangent is a plain ESM Pi package: `extensions/clarify.js` and
 
 ## Scope contract
 
-Hard rule: add no dependencies, no lockfile, no TypeScript, and no frameworks.
+Hard rule: add no dependencies, no TypeScript, and no frameworks.
+`package-lock.json` is there only because CI installs with `npm ci`; it must not
+list any package.
 Test fixtures and external verification packages do not belong in tangent's
 dependencies; load them from an isolated path instead. Keep placeholder features
 out.
@@ -14,7 +16,12 @@ out.
 
 Run `npm run verify` before handoff and add focused tests for what you touched.
 The native SDK and Release Please suites need external checkouts and run
-separately, as described in `README.md` § Verification. CI owns the full suite.
+separately, as described in `README.md` § Verification. CI does not run them.
+
+Pull requests must pass two checks: `gate`, which covers `npm run verify` and the
+dependency review, and `pr-title / Validate title`. The jobs come from
+[abijith-suresh/workflows](https://github.com/abijith-suresh/workflows).
+`mise.toml` pins Node and npm for CI; `mise install` gives you the same versions.
 
 ## Commits and pull requests
 
